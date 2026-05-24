@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rogdai / Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #222222;
+    --accent: #c8f135;
+    --accent2: #ff4d1c;
+    --text: #f0f0f0;
+    --muted: #555555;
+    --muted2: #333333;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 24px 16px 80px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    padding-top: 8px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .logo span {
+    display: block;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .week-badge {
+    text-align: right;
+  }
+
+  .week-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .week-dates {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Progress ring */
+  .progress-section {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .ring-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .ring-wrap svg {
+    transform: rotate(-90deg);
+  }
+
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .ring-total {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .progress-info {
+    flex: 1;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .progress-main span {
+    color: var(--accent);
+  }
+
+  .streak-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .streak-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted2);
+  }
+
+  .streak-dot.done {
+    background: var(--accent);
+  }
+
+  /* Last week */
+  .last-week-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lw-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .lw-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--text);
+  }
+
+  .lw-score span {
+    color: var(--accent);
+  }
+
+  .lw-bar-wrap {
+    flex: 1;
+    margin: 0 16px;
+    height: 6px;
+    background: var(--muted2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .lw-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.6s ease;
+  }
+
+  /* Day sections */
+  .day-block {
+    margin-bottom: 16px;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 0 4px;
+  }
+
+  .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  .day-name.today {
+    color: var(--accent);
+  }
+
+  .day-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .day-count {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Checklist items */
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .item:active {
+    transform: scale(0.98);
+  }
+
+  .item.checked {
+    border-color: var(--accent);
+    background: rgba(200, 241, 53, 0.05);
+  }
+
+  .checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+
+  .item.checked .checkbox {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .checkmark {
+    display: none;
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .item.checked .checkmark {
+    display: block;
+  }
+
+  .item-info {
+    flex: 1;
+  }
+
+  .item-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+    transition: color 0.15s;
+  }
+
+  .item.checked .item-name {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--accent);
+  }
+
+  .item-detail {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .item-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .tag-gym { background: rgba(255,77,28,0.15); color: #ff4d1c; }
+  .tag-run { background: rgba(200,241,53,0.15); color: var(--accent); }
+  .tag-golf { background: rgba(100,180,255,0.15); color: #64b4ff; }
+
+  /* Reset button */
+  .reset-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.15s;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  /* History section */
+  .history-section {
+    margin-top: 32px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .h-week { font-size: 12px; color: var(--muted); }
+  .h-score { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--text); }
+  .h-score span { color: var(--accent); }
+
+  .h-bar-wrap {
+    flex: 1;
+    margin: 0 14px;
+    height: 4px;
+    background: var(--muted2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .h-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .perfect { color: var(--accent); font-size: 10px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    ROGDAI
+    <span>Training Log</span>
+  </div>
+  <div class="week-badge">
+    <div class="week-label">Week</div>
+    <div class="week-dates" id="weekDates"></div>
+  </div>
+</header>
+
+<!-- Progress Ring -->
+<div class="progress-section">
+  <div class="ring-wrap">
+    <svg width="80" height="80" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="34" fill="none" stroke="#222" stroke-width="6"/>
+      <circle id="ringCircle" cx="40" cy="40" r="34" fill="none" stroke="#c8f135" stroke-width="6"
+        stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"
+        style="transition: stroke-dashoffset 0.6s ease"/>
+    </svg>
+    <div class="ring-center">
+      <div class="ring-number" id="ringNum">0</div>
+      <div class="ring-total" id="ringTotal">/11</div>
+    </div>
+  </div>
+  <div class="progress-info">
+    <div class="progress-label">This week</div>
+    <div class="progress-main" id="progressMain"><span>0</span>/11 done</div>
+    <div class="streak-row" id="streakRow"></div>
+  </div>
+</div>
+
+<!-- Last Week -->
+<div class="last-week-bar">
+  <div class="lw-label">Last week</div>
+  <div class="lw-bar-wrap">
+    <div class="lw-bar-fill" id="lwBarFill" style="width:0%"></div>
+  </div>
+  <div class="lw-score" id="lwScore"><span>—</span>/11</div>
+</div>
+
+<!-- Checklist -->
+<div id="checklistContainer"></div>
+
+<button class="reset-btn" onclick="manualReset()">↺ Reset this week</button>
+
+<!-- History -->
+<div class="history-section">
+  <div class="section-title">Consistency Log</div>
+  <div id="historyContainer"></div>
+</div>
+
+<script>
+const SESSIONS = [
+  { id: 'mon_push',   day: 'Monday',    name: 'Push',          detail: 'Chest · Shoulders · Triceps', tag: 'gym' },
+  { id: 'mon_run',    day: 'Monday',    name: 'Easy Run',      detail: '5–6 km · Zone 2 · 5:45–6:15/km', tag: 'run' },
+  { id: 'tue_pull',   day: 'Tuesday',   name: 'Pull',          detail: 'Back · Biceps · Rear Delts', tag: 'gym' },
+  { id: 'tue_golf',   day: 'Tuesday',   name: 'Golf',          detail: 'Round or range session', tag: 'golf' },
+  { id: 'wed_legs',   day: 'Wednesday', name: 'Legs',          detail: 'Quads · Hamstrings · Glutes · Calves', tag: 'gym' },
+  { id: 'wed_tempo',  day: 'Wednesday', name: 'Tempo Run',     detail: '3–4 km · 4:20–4:40/km', tag: 'run' },
+  { id: 'thu_upper',  day: 'Thursday',  name: 'Upper',         detail: 'Strength Focus · Upper Body', tag: 'gym' },
+  { id: 'fri_lower',  day: 'Friday',    name: 'Lower',         detail: 'Power Focus · Lower Body', tag: 'gym' },
+  { id: 'fri_run',    day: 'Friday',    name: 'Easy Run',      detail: '5–6 km · Zone 2 · 5:45–6:15/km', tag: 'run' },
+  { id: 'sat_long',   day: 'Saturday',  name: 'Long Run',      detail: '7–9 km · Zone 2 · 5:45–6:15/km', tag: 'run' },
+  { id: 'sat_golf',   day: 'Saturday',  name: 'Golf',          detail: 'Round or range session', tag: 'golf' },
+];
+
+const TOTAL = SESSIONS.length;
+
+function getWeekKey() {
+  const now = new Date();
+  const day = now.getDay();
+  const diff = now.getDate() - day + (day === 0 ? -6 : 1);
+  const mon = new Date(now.setDate(diff));
+  return `week_${mon.getFullYear()}_${mon.getMonth()}_${mon.getDate()}`;
+}
+
+function getWeekDates() {
+  const now = new Date();
+  const day = now.getDay();
+  const diff = now.getDate() - day + (day === 0 ? -6 : 1);
+  const mon = new Date(now);
+  mon.setDate(diff);
+  const sun = new Date(mon);
+  sun.setDate(mon.getDate() + 6);
+  const fmt = d => `${d.getDate()}/${d.getMonth()+1}`;
+  return `${fmt(mon)} – ${fmt(sun)}`;
+}
+
+function getState() {
+  const key = getWeekKey();
+  const raw = localStorage.getItem(key);
+  return raw ? JSON.parse(raw) : {};
+}
+
+function saveState(state) {
+  localStorage.setItem(getWeekKey(), JSON.stringify(state));
+}
+
+function getHistory() {
+  const raw = localStorage.getItem('history');
+  return raw ? JSON.parse(raw) : [];
+}
+
+function saveHistory(h) {
+  localStorage.setItem('history', JSON.stringify(h));
+}
+
+function getDoneCount(state) {
+  return Object.values(state).filter(Boolean).length;
+}
+
+function getTodayName() {
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  return days[new Date().getDay()];
+}
+
+function render() {
+  const state = getState();
+  const done = getDoneCount(state);
+  const today = getTodayName();
+
+  // Week dates
+  document.getElementById('weekDates').textContent = getWeekDates();
+
+  // Ring
+  const circ = 213.6;
+  const offset = circ - (done / TOTAL) * circ;
+  document.getElementById('ringCircle').style.strokeDashoffset = offset;
+  document.getElementById('ringNum').textContent = done;
+  document.getElementById('ringTotal').textContent = `/${TOTAL}`;
+  document.getElementById('progressMain').innerHTML = `<span>${done}</span>/${TOTAL} done`;
+
+  // Streak dots (days Mon-Sat)
+  const dayNames = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const streakRow = document.getElementById('streakRow');
+  streakRow.innerHTML = '';
+  dayNames.forEach(d => {
+    const daySessions = SESSIONS.filter(s => s.day === d);
+    const allDone = daySessions.length > 0 && daySessions.every(s => state[s.id]);
+    const dot = document.createElement('div');
+    dot.className = 'streak-dot' + (allDone ? ' done' : '');
+    streakRow.appendChild(dot);
+  });
+
+  // Last week
+  const history = getHistory();
+  const lastWeek = history[history.length - 1];
+  if (lastWeek) {
+    const pct = (lastWeek.done / TOTAL) * 100;
+    document.getElementById('lwBarFill').style.width = pct + '%';
+    document.getElementById('lwScore').innerHTML = `<span>${lastWeek.done}</span>/${TOTAL}`;
+  }
+
+  // Checklist
+  const container = document.getElementById('checklistContainer');
+  container.innerHTML = '';
+  const days = [...new Set(SESSIONS.map(s => s.day))];
+  days.forEach(day => {
+    const daySessions = SESSIONS.filter(s => s.day === day);
+    const dayDone = daySessions.filter(s => state[s.id]).length;
+    const isToday = day === today;
+
+    const block = document.createElement('div');
+    block.className = 'day-block';
+
+    block.innerHTML = `
+      <div class="day-header">
+        <div class="day-name ${isToday ? 'today' : ''}">${day}${isToday ? ' ·' : ''}</div>
+        <div class="day-line"></div>
+        <div class="day-count">${dayDone}/${daySessions.length}</div>
+      </div>
+    `;
+
+    daySessions.forEach(session => {
+      const checked = !!state[session.id];
+      const item = document.createElement('div');
+      item.className = 'item' + (checked ? ' checked' : '');
+      item.innerHTML = `
+        <div class="checkbox"><span class="checkmark">✓</span></div>
+        <div class="item-info">
+          <div class="item-name">${session.name}</div>
+          <div class="item-detail">${session.detail}</div>
+        </div>
+        <div class="item-tag tag-${session.tag}">${session.tag}</div>
+      `;
+      item.addEventListener('click', () => toggle(session.id));
+      block.appendChild(item);
+    });
+
+    container.appendChild(block);
+  });
+
+  // History
+  renderHistory();
+}
+
+function renderHistory() {
+  const history = getHistory();
+  const container = document.getElementById('historyContainer');
+  container.innerHTML = '';
+
+  if (history.length === 0) {
+    container.innerHTML = '<div style="color:#444;font-size:13px;padding:12px 4px;">No history yet. Complete your first week.</div>';
+    return;
+  }
+
+  [...history].reverse().forEach(entry => {
+    const pct = (entry.done / TOTAL) * 100;
+    const isPerfect = entry.done === TOTAL;
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    item.innerHTML = `
+      <div class="h-week">${entry.weekLabel}</div>
+      <div class="h-bar-wrap"><div class="h-bar-fill" style="width:${pct}%"></div></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="h-score"><span>${entry.done}</span>/${TOTAL}</div>
+        ${isPerfect ? '<div class="perfect">PERFECT</div>' : ''}
+      </div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function toggle(id) {
+  const state = getState();
+  state[id] = !state[id];
+  saveState(state);
+  render();
+}
+
+function manualReset() {
+  if (!confirm('Reset this week? Current progress will be saved to history.')) return;
+  archiveAndReset();
+}
+
+function archiveAndReset() {
+  const state = getState();
+  const done = getDoneCount(state);
+  if (done > 0) {
+    const history = getHistory();
+    history.push({ weekLabel: getWeekDates(), done, total: TOTAL });
+    saveHistory(history);
+  }
+  localStorage.removeItem(getWeekKey());
+  render();
+}
+
+function checkAutoReset() {
+  const key = getWeekKey();
+  const lastKey = localStorage.getItem('lastWeekKey');
+  if (lastKey && lastKey !== key) {
+    const oldState = localStorage.getItem(lastKey);
+    if (oldState) {
+      const parsed = JSON.parse(oldState);
+      const done = getDoneCount(parsed);
+      const history = getHistory();
+      // Get old week dates from key
+      const parts = lastKey.split('_');
+      const d = new Date(parseInt(parts[1]), parseInt(parts[2]), parseInt(parts[3]));
+      const sun = new Date(d); sun.setDate(d.getDate() + 6);
+      const fmt = x => `${x.getDate()}/${x.getMonth()+1}`;
+      history.push({ weekLabel: `${fmt(d)} – ${fmt(sun)}`, done, total: TOTAL });
+      saveHistory(history);
+    }
+  }
+  localStorage.setItem('lastWeekKey', key);
+}
+
+checkAutoReset();
+render();
+</script>
+</body>
+</html>
